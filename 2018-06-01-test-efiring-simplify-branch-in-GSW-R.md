@@ -26,6 +26,8 @@ git pull https://github.com/efiring/GSW-C.git simplify
 
 **I think these are the relevant files. Perhaps E Firing can comment?**
 
+EF: I would expect gsw_saar.c and gsw_saar_data.c to be needed as well.
+
 ```
 cd ~/git/GSW-R
 cp ~/git/GSW-C/gsw_internal_const.h .
@@ -83,11 +85,14 @@ are given for each variable on the Matlab webpages.
 Updating GSW-R to accept the new GSW-C code from the "efiring-simplify" branch
 was a simple process. Fairly extensive build-tests (with various compilers,
 OSs, and R versions) suggest that GSW-R users will not be affected by the
-switch. The only exception is for users who employ `gsw_geo_strf_dyn_height_1`,
-but since this broken before (even segfaulting at one point), it seems
-reasonable to assume that its users will welcome the change (and improvement).
+switch. The only exception is for users who employ `gsw_geo_strf_dyn_height`,
+but since this is broken (with memory leaks and segfaults in some cases), it seems
+reasonable to assume that its users will welcome the recommended replacement,
+`gsw_geo_strf_dyn_height_1`).
 
 **PS. GSW-R users would probably like to know whether they get the same results
 for `gsw_geo_strf_dyn_height_1` as GSW-Python users get.  Perhaps E Firing can
 supply such values, so I could incorporate them in the docs (and thus,
 automatically, in the test suite).**
+
+EF: Agreed, we will work that out.
